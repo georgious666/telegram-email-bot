@@ -1,6 +1,6 @@
 # 📧 Telegram Email Collection Bot
 
-Production-ready Telegram бот для сбора email-адресов с соблюдением лучших практик privacy и GDPR-подобных требований.
+Production-ready Telegram bot for email collection with privacy-first approach and GDPR-like compliance.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -8,147 +8,147 @@ Production-ready Telegram бот для сбора email-адресов с со�
 
 ---
 
-## 📋 Содержание
+## 📋 Table of Contents
 
-- [Возможности](#-возможности)
-- [Быстрый старт](#-быстрый-старт)
-- [Настройка](#-настройка)
-- [Интеграция в канал/группу](#-интеграция-в-каналгруппу)
-- [Использование](#-использование)
-- [Деплой на Heroku](#-деплой-на-heroku)
-- [Тестирование](#-тестирование)
-- [Структура проекта](#-структура-проекта)
+- [Features](#-features)
+- [Quick Start](#-quick-start)
+- [Configuration](#-configuration)
+- [Channel/Group Integration](#-channelgroup-integration)
+- [Usage](#-usage)
+- [Deploy to Heroku](#-deploy-to-heroku)
+- [Testing](#-testing)
+- [Project Structure](#-project-structure)
 - [FAQ](#-faq)
 
 ---
 
-## 🌟 Возможности
+## 🌟 Features
 
-- ✅ **Валидация email** - проверка по RFC 5321 (15+ правил)
-- 🔒 **Безопасность** - bcrypt хэширование, rate limiting
-- 💾 **Dual storage** - Google Sheets + SQLite fallback
-- ⏱️ **Rate limiting** - 1 email/24h на пользователя
-- 🛡️ **Privacy-first** - GDPR compliance, согласие пользователей
-- 📊 **Admin панель** - экспорт в CSV, статистика
-- 📢 **Интеграция** - работа в каналах и группах
-- 🚀 **Production-ready** - async/await, error handling, логирование
-- 🧪 **36 unit-тестов** - comprehensive test coverage
+- ✅ **Email Validation** - RFC 5321 compliant (15+ rules)
+- 🔒 **Security** - bcrypt hashing, rate limiting
+- 💾 **Dual Storage** - Google Sheets + SQLite fallback
+- ⏱️ **Rate Limiting** - 1 email per 24h per user
+- 🛡️ **Privacy-First** - GDPR compliance, user consent
+- 📊 **Admin Panel** - CSV export, statistics
+- 📢 **Integration** - works in channels and groups
+- 🚀 **Production-Ready** - async/await, error handling, logging
+- 🧪 **36 Unit Tests** - comprehensive test coverage
 
 ---
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-### 1. Установка (2 минуты)
+### 1. Installation (2 minutes)
 
 ```bash
-# Автоматическая установка
+# Automatic installation
 chmod +x setup.sh
 ./setup.sh
 ```
 
-Или вручную:
+Or manually:
 ```bash
 python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Получите credentials (3 минуты)
+### 2. Get Credentials (3 minutes)
 
 #### Bot Token:
-1. Откройте [@BotFather](https://t.me/botfather)
-2. Отправьте `/newbot`
-3. Следуйте инструкциям
-4. Сохраните токен
+1. Open [@BotFather](https://t.me/botfather)
+2. Send `/newbot`
+3. Follow instructions
+4. Save the token
 
 #### Admin ID:
-1. Откройте [@userinfobot](https://t.me/userinfobot)
-2. Отправьте любое сообщение
-3. Сохраните ваш User ID
+1. Open [@userinfobot](https://t.me/userinfobot)
+2. Send any message
+3. Save your User ID
 
-### 3. Настройте .env
+### 3. Configure .env
 
 ```bash
 cp env.example .env
-nano .env  # или любой редактор
+nano .env  # or any editor
 ```
 
-Минимальная конфигурация:
+Minimal configuration:
 ```env
-BOT_TOKEN=ваш_токен_от_botfather
-ADMIN_ID=ваш_telegram_user_id
+BOT_TOKEN=your_bot_token_from_botfather
+ADMIN_ID=your_telegram_user_id
 SHEETS_ENABLED=false
 ```
 
-### 4. Запустите бота
+### 4. Run the Bot
 
 ```bash
 ./run.sh
 ```
 
-Или:
+Or:
 ```bash
 source venv/bin/activate
 python main.py
 ```
 
-### 5. Тестируйте
+### 5. Test
 
-1. Найдите бота в Telegram
-2. Отправьте `/start`
-3. Нажмите "Ввести Email"
-4. Введите `test@example.com`
-5. ✅ Готово!
+1. Find your bot in Telegram
+2. Send `/start`
+3. Click "Enter Email"
+4. Enter `test@example.com`
+5. ✅ Done!
 
 ---
 
-## ⚙️ Настройка
+## ⚙️ Configuration
 
-### Базовая конфигурация
+### Basic Settings
 
-Все настройки в файле `.env`:
+All settings are in `.env` file:
 
 ```env
-# Обязательные
+# Required
 BOT_TOKEN=your_bot_token_here
 ADMIN_ID=123456789
 
-# Google Sheets (опционально)
+# Google Sheets (optional)
 SHEETS_ENABLED=false
 SHEET_ID=
 GOOGLE_SHEETS_CREDS={"type":"service_account",...}
 
-# Настройки
+# Settings
 SQLITE_DB_PATH=emails.db
 RATE_LIMIT_HOURS=24
 PRIVACY_POLICY_URL=https://example.com/privacy
 ```
 
-### Google Sheets (опционально)
+### Google Sheets (Optional)
 
 <details>
-<summary>Нажмите для инструкций по настройке Google Sheets</summary>
+<summary>Click for Google Sheets setup instructions</summary>
 
-#### 1. Создайте Service Account
+#### 1. Create Service Account
 
-1. Перейдите в [Google Cloud Console](https://console.cloud.google.com/)
-2. Создайте проект
-3. Включите Google Sheets API и Google Drive API
-4. Создайте Service Account
-5. Скачайте JSON ключ
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a project
+3. Enable Google Sheets API and Google Drive API
+4. Create Service Account
+5. Download JSON key
 
-#### 2. Создайте таблицу
+#### 2. Create Spreadsheet
 
-1. Откройте [Google Sheets](https://sheets.google.com)
-2. Создайте новую таблицу
-3. Скопируйте Sheet ID из URL
-4. Поделитесь таблицей с email из Service Account JSON
+1. Open [Google Sheets](https://sheets.google.com)
+2. Create new spreadsheet
+3. Copy Sheet ID from URL
+4. Share spreadsheet with Service Account email
 
-#### 3. Настройте .env
+#### 3. Configure .env
 
 ```env
 SHEETS_ENABLED=true
-SHEET_ID=ваш_sheet_id
+SHEET_ID=your_sheet_id
 GOOGLE_SHEETS_CREDS={"type":"service_account","project_id":"..."}
 ```
 
@@ -156,419 +156,408 @@ GOOGLE_SHEETS_CREDS={"type":"service_account","project_id":"..."}
 
 ---
 
-## 📢 Интеграция в канал/группу
+## 📢 Channel/Group Integration
 
-### Способ 1: Кнопка в канале (РЕКОМЕНДУЕТСЯ ⭐)
+### Method 1: Button in Channel (RECOMMENDED ⭐)
 
-**Самый приватный способ** - пользователи попадают в приватный чат с ботом.
+**Most private** - users go to private chat with bot.
 
-#### Быстрый старт:
+#### Quick Start:
 
 ```bash
 source venv/bin/activate
 python post_to_channel.py
 ```
 
-Скрипт спросит:
-1. **Channel ID** (например: `@your_channel`)
-2. **Bot username** (например: `my_bot`)
-3. **Вариант поста** (дефолтный/кастомный/несколько)
+The script will ask:
+1. **Channel ID** (e.g., `@your_channel`)
+2. **Bot username** (e.g., `my_bot`)
+3. **Post variant** (default/custom/multiple)
 
-#### Результат:
+#### Result:
 
 ```
-🎉 Подпишитесь на нашу email-рассылку!
+🎉 Subscribe to our email newsletter!
 
-✅ Без спама
-✅ Только важная информация
+✅ No spam
+✅ Important information only
 
-👇 Нажмите кнопку ниже
+👇 Click the button below
 ```
 
-[📧 Подписаться на рассылку] ← Кнопка открывает приватный чат
+[📧 Subscribe] ← Button opens private chat
 
-#### Что нужно:
+#### Requirements:
 
-1. Добавьте бота в канал как **администратора**
-2. Дайте права: **Post Messages**
-3. Запустите `post_to_channel.py`
+1. Add bot to channel as **administrator**
+2. Grant rights: **Post Messages**
+3. Run `post_to_channel.py`
 
 ---
 
-### Способ 2: Работа в группе
+### Method 2: Working in Groups
 
-**Менее приватно** - бот работает прямо в группе с автоудалением emails.
+**Less private** - bot works directly in group with auto-deletion of emails.
 
-#### Быстрый старт:
+This feature requires additional setup. The bot automatically deletes email messages for privacy protection.
 
-```bash
-source venv/bin/activate
-python enable_group_mode.py
-```
-
-Скрипт автоматически:
-- ✅ Добавит автоудаление emails
-- ✅ Создаст backup main.py
-- ✅ Сгенерирует инструкции
-
-#### Настройка:
+#### Requirements:
 
 1. **BotFather**: Bot Settings → Group Privacy → **Turn OFF**
-2. Добавьте бота в группу
-3. Дайте права **администратора**: Delete Messages
-4. Перезапустите бота: `./run.sh`
+2. Add bot to group
+3. Grant **administrator** rights: Delete Messages
+4. Restart bot: `./run.sh`
 
-#### Что происходит:
+#### What happens:
 
-1. Пользователь вводит email в группе
-2. Бот сохраняет его
-3. **Автоматически удаляет** сообщение (privacy!)
-4. Показывает подтверждение на 5 секунд
-5. Удаляет подтверждение
+1. User enters email in group
+2. Bot saves it
+3. **Automatically deletes** message (privacy!)
+4. Shows confirmation for 5 seconds
+5. Deletes confirmation
 
 ---
 
-### 📊 Сравнение методов
+### 📊 Comparison
 
-| Критерий | Кнопка в канале | Работа в группе |
-|----------|-----------------|-----------------|
+| Criteria | Button in Channel | Working in Group |
+|----------|------------------|------------------|
 | **Privacy** | ⭐⭐⭐⭐⭐ | ⭐⭐ |
-| **Простота** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
-| **Время настройки** | 5 минут | 10 минут |
-| **Права бота** | Post Messages | Delete Messages + Admin |
+| **Simplicity** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
+| **Setup Time** | 5 minutes | 10 minutes |
+| **Bot Rights** | Post Messages | Delete Messages + Admin |
 
-**💡 Рекомендация:** Используйте кнопку в канале для максимальной privacy!
-
----
-
-## 🎯 Использование
-
-### Команды для пользователей
-
-- `/start` - начать работу с ботом
-- `/help` - показать справку
-
-### Команды для администратора
-
-- `/stats` - статистика (количество emails, статус БД)
-- `/export` - экспортировать все emails в CSV
-
-### Процесс сбора email
-
-1. Пользователь отправляет `/start`
-2. Показывается приветствие и кнопка "Ввести Email"
-3. Пользователь нажимает кнопку
-4. Показывается согласие с политикой конфиденциальности
-5. Пользователь вводит email
-6. **Валидация**: формат, длина, специальные символы
-7. **Rate limit check**: не более 1 email в 24 часа
-8. **Хэширование**: bcrypt с unique salt
-9. **Сохранение**: SQLite + Google Sheets (если настроено)
-10. Подтверждение пользователю + уведомление админу
+**💡 Recommendation:** Use button in channel for maximum privacy!
 
 ---
 
-## 🚀 Деплой на Heroku
+## 🎯 Usage
 
-### Предварительные требования
+### Commands for Users
+
+- `/start` - start the bot
+- `/help` - show help
+
+### Commands for Administrator
+
+- `/stats` - statistics (email count, DB status)
+- `/export` - export all emails to CSV
+
+### Email Collection Process
+
+1. User sends `/start`
+2. Welcome message and "Enter Email" button shown
+3. User clicks button
+4. Consent with privacy policy shown
+5. User enters email
+6. **Validation**: format, length, special characters
+7. **Rate limit check**: max 1 email per 24 hours
+8. **Hashing**: bcrypt with unique salt
+9. **Saving**: SQLite + Google Sheets (if configured)
+10. Confirmation to user + notification to admin
+
+---
+
+## 🚀 Deploy to Heroku
+
+### Prerequisites
 
 ```bash
-# Установите Heroku CLI
+# Install Heroku CLI
 # https://devcenter.heroku.com/articles/heroku-cli
 
 heroku login
 ```
 
-### Деплой
+### Deploy
 
 ```bash
-# 1. Создайте приложение
+# 1. Create app
 heroku create your-bot-name
 
-# 2. Установите переменные окружения
-heroku config:set BOT_TOKEN=ваш_токен
-heroku config:set ADMIN_ID=ваш_user_id
+# 2. Set environment variables
+heroku config:set BOT_TOKEN=your_token
+heroku config:set ADMIN_ID=your_user_id
 heroku config:set SHEETS_ENABLED=false
 
-# 3. Деплой
+# 3. Deploy
 git push heroku main
 
-# 4. Проверьте логи
+# 4. Check logs
 heroku logs --tail
 ```
 
-### Google Sheets на Heroku
+### Google Sheets on Heroku
 
 ```bash
-# Конвертируйте JSON в одну строку
+# Convert JSON to one line
 cat service_account.json | jq -c '.' > creds.json
 
-# Установите
+# Set variables
 heroku config:set SHEETS_ENABLED=true
-heroku config:set SHEET_ID=ваш_sheet_id
+heroku config:set SHEET_ID=your_sheet_id
 heroku config:set GOOGLE_SHEETS_CREDS="$(cat creds.json)"
 ```
 
-⚠️ **Важно:** Heroku имеет ephemeral filesystem. Для продакшена используйте Google Sheets или PostgreSQL.
+⚠️ **Important:** Heroku has ephemeral filesystem. For production, use Google Sheets or PostgreSQL.
 
 ---
 
-## 🧪 Тестирование
+## 🧪 Testing
 
-### Запуск тестов
+### Run Tests
 
 ```bash
-# Все тесты
+# All tests
 pytest
 
-# С подробным выводом
+# Verbose output
 pytest -v
 
-# С coverage
+# With coverage
 pytest --cov=. --cov-report=html
 
-# Конкретный тест
+# Specific test
 pytest tests/test_utils.py::TestEmailValidation::test_valid_email
 ```
 
-### Test coverage
+### Test Coverage
 
-- ✅ Email validation (18 тестов)
-- ✅ Хэширование и верификация (6 тестов)
-- ✅ Анонимизация (2 теста)
-- ✅ CSV генерация (3 теста)
-- ✅ Logging utilities (3 теста)
-- ✅ Timestamp utilities (4 теста)
+- ✅ Email validation (18 tests)
+- ✅ Hashing and verification (6 tests)
+- ✅ Anonymization (2 tests)
+- ✅ CSV generation (3 tests)
+- ✅ Logging utilities (3 tests)
+- ✅ Timestamp utilities (4 tests)
 
-**Итого: 36 тестов, 100% passed**
+**Total: 36 tests, 100% passed**
 
 ---
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
 telegram-email-bot/
 │
-├── 📄 main.py              # Основной файл бота (handlers, logic)
-├── ⚙️ config.py            # Конфигурация и env variables
-├── 🛠️ utils.py             # Утилиты (validation, hashing, export)
+├── 📄 main.py              # Main bot file (handlers, logic)
+├── ⚙️ config.py            # Configuration and env variables
+├── 🛠️ utils.py             # Utilities (validation, hashing, export)
 ├── 💾 db.py                # Database layer (Sheets + SQLite)
 │
-├── 🧪 tests/               # Unit-тесты
+├── 🧪 tests/               # Unit tests
 │   ├── __init__.py
 │   └── test_utils.py
 │
-├── 🚀 post_to_channel.py   # Скрипт для создания поста в канале
-├── 🔧 enable_group_mode.py # Включение режима работы в группах
+├── 🚀 post_to_channel.py   # Script for creating channel post
 │
 ├── 📋 requirements.txt     # Python dependencies
 ├── 🐍 runtime.txt         # Python version (Heroku)
 ├── 📦 Procfile            # Heroku configuration
 ├── ⚙️ pytest.ini          # Pytest configuration
 │
-├── 🔧 setup.sh            # Автоматическая установка
-├── ▶️ run.sh              # Быстрый запуск бота
+├── 🔧 setup.sh            # Automatic installation
+├── ▶️ run.sh              # Quick bot start
 │
-├── 🔑 env.example         # Шаблон .env файла
-├── 🚫 .gitignore          # Игнорируемые файлы
+├── 🔑 env.example         # .env template
+├── 🚫 .gitignore          # Ignored files
 │
-├── 📖 README.md           # Эта документация
-├── 🔒 PRIVACY_POLICY.md   # Политика конфиденциальности
+├── 📖 README.md           # This documentation
+├── 🔒 PRIVACY_POLICY.md   # Privacy policy
 └── 📜 LICENSE             # MIT License
 ```
 
-### Основные модули
+### Main Modules
 
-#### `main.py` (440 строк)
-- Handler для `/start`, `/help`, `/stats`, `/export`
-- Валидация и сохранение email
+#### `main.py` (440 lines)
+- Handlers for `/start`, `/help`, `/stats`, `/export`
+- Email validation and saving
 - Rate limiting
 - Admin notifications
 - Error handling
 
-#### `config.py` (130 строк)
-- Загрузка переменных окружения
-- Валидация конфигурации
-- Тексты сообщений бота
+#### `config.py` (130 lines)
+- Environment variables loading
+- Configuration validation
+- Bot message texts
 - Logging setup
 
-#### `utils.py` (220 строк)
-- `validate_email()` - валидация по RFC 5321
-- `hash_email()` - bcrypt хэширование
-- `generate_csv_from_data()` - экспорт в CSV
+#### `utils.py` (220 lines)
+- `validate_email()` - RFC 5321 validation
+- `hash_email()` - bcrypt hashing
+- `generate_csv_from_data()` - CSV export
 - `sanitize_for_logging()` - privacy-safe logging
 
-#### `db.py` (350 строк)
-- `EmailDatabase` класс
+#### `db.py` (350 lines)
+- `EmailDatabase` class
 - SQLite + Google Sheets dual storage
-- Async операции
+- Async operations
 - Rate limit checks
 - Export functionality
 
 ---
 
-## 🔐 Безопасность и Privacy
+## 🔐 Security and Privacy
 
-### Реализованные меры
+### Implemented Measures
 
-1. **Хэширование** - все emails хэшируются с bcrypt
-2. **Согласие** - пользователи явно соглашаются с политикой
-3. **Rate limiting** - предотвращение спама (1 email/24h)
-4. **Минимизация логов** - emails не сохраняются в plaintext в логах
-5. **UNIQUE constraints** - предотвращение дубликатов в БД
-6. **Group mode** - автоудаление emails в группах
+1. **Hashing** - all emails are hashed with bcrypt
+2. **Consent** - users explicitly agree to privacy policy
+3. **Rate Limiting** - spam prevention (1 email/24h)
+4. **Log Minimization** - emails not saved in plaintext in logs
+5. **UNIQUE Constraints** - prevent duplicates in DB
+6. **Group Mode** - auto-deletion of emails in groups
 
 ### GDPR Compliance
 
-- ✅ Получение согласия (consent flow)
-- ✅ Минимизация данных (только email)
-- ✅ Право на удаление (через админа)
-- ✅ Прозрачность (политика конфиденциальности)
-- ✅ Безопасность (хэширование, шифрование)
+- ✅ Obtaining consent (consent flow)
+- ✅ Data minimization (email only)
+- ✅ Right to deletion (via admin)
+- ✅ Transparency (privacy policy)
+- ✅ Security (hashing, encryption)
 
 ### Privacy Policy
 
-Шаблон политики конфиденциальности: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+Privacy policy template: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ---
 
 ## 💡 FAQ
 
-### Q: Бот не отвечает в Telegram?
+### Q: Bot doesn't respond in Telegram?
 
-**A:** Проверьте:
-- Бот запущен? (`./run.sh`)
-- Токен правильный? (проверьте `.env`)
-- Бот не заблокирован пользователем?
+**A:** Check:
+- Is bot running? (`./run.sh`)
+- Is token correct? (check `.env`)
+- Is bot blocked by user?
 
-### Q: Как получить emails из SQLite?
+### Q: How to get emails from SQLite?
 
 **A:** 
 ```bash
 sqlite3 emails.db "SELECT * FROM emails;"
 ```
 
-Или используйте `/export` в боте.
+Or use `/export` in bot.
 
-### Q: Можно ли изменить тексты сообщений?
+### Q: Can I change message texts?
 
-**A:** Да! Отредактируйте секцию "Bot messages" в `config.py`.
+**A:** Yes! Edit "Bot messages" section in `config.py`.
 
-### Q: Как изменить rate limit?
+### Q: How to change rate limit?
 
-**A:** В `.env`:
+**A:** In `.env`:
 ```env
-RATE_LIMIT_HOURS=12  # 1 email каждые 12 часов
+RATE_LIMIT_HOURS=12  # 1 email every 12 hours
 ```
 
-### Q: Google Sheets не работает?
+### Q: Google Sheets not working?
 
-**A:** Проверьте:
-1. `SHEETS_ENABLED=true` в `.env`
-2. `GOOGLE_SHEETS_CREDS` правильный JSON
-3. Таблица shared с Service Account email
-4. Проверьте логи: `cat bot.log`
+**A:** Check:
+1. `SHEETS_ENABLED=true` in `.env`
+2. `GOOGLE_SHEETS_CREDS` is correct JSON
+3. Spreadsheet shared with Service Account email
+4. Check logs: `cat bot.log`
 
-### Q: Как добавить дополнительные поля (имя, телефон)?
+### Q: How to add additional fields (name, phone)?
 
 **A:** 
-1. Обновите схему в `db.py` (добавьте колонки)
-2. Обновите handlers в `main.py`
-3. Обновите `utils.py` для валидации
+1. Update schema in `db.py` (add columns)
+2. Update handlers in `main.py`
+3. Update `utils.py` for validation
 
-### Q: Бот не удаляет сообщения в группе?
+### Q: Bot doesn't delete messages in group?
 
-**A:** Проверьте:
-1. Group Privacy = OFF в BotFather
-2. Бот имеет права Delete Messages
-3. `enable_group_mode.py` был запущен
+**A:** Check:
+1. Group Privacy = OFF in BotFather
+2. Bot has Delete Messages rights
+3. Bot is admin in group
 
-### Q: Можно ли использовать PostgreSQL вместо SQLite?
+### Q: Can I use PostgreSQL instead of SQLite?
 
-**A:** Да! Адаптируйте `db.py`:
+**A:** Yes! Adapt `db.py`:
 ```bash
 heroku addons:create heroku-postgresql:hobby-dev
-# Измените db.py для использования PostgreSQL
+# Modify db.py to use PostgreSQL
 ```
 
-### Q: Как сделать backup данных?
+### Q: How to backup data?
 
 **A:** 
 ```bash
 # SQLite
 cp emails.db emails.backup.db
 
-# Google Sheets - данные уже в облаке
+# Google Sheets - data already in cloud
 ```
 
 ---
 
 ## 🛠️ Troubleshooting
 
-### Проблема: ModuleNotFoundError
+### Problem: ModuleNotFoundError
 
 ```bash
-# Убедитесь что venv активирован
+# Make sure venv is activated
 source venv/bin/activate
 
-# Переустановите зависимости
+# Reinstall dependencies
 pip install -r requirements.txt
 ```
 
-### Проблема: "Error 403: bot was blocked"
+### Problem: "Error 403: bot was blocked"
 
-Пользователь заблокировал бота. Попросите разблокировать.
+User blocked the bot. Ask them to unblock.
 
-### Проблема: "Error 400: chat not found"
+### Problem: "Error 400: chat not found"
 
-Channel ID неправильный. Используйте `@channel` или `-100...` формат.
+Channel ID is incorrect. Use `@channel` or `-100...` format.
 
-### Проблема: Бот медленно отвечает
+### Problem: Bot responds slowly
 
-Bcrypt хэширование требует ~100-200ms (это нормально для безопасности).
-
----
-
-## 📊 Статистика проекта
-
-| Метрика | Значение |
-|---------|----------|
-| **Строк кода** | ~1,460 |
-| **Файлов** | 24 |
-| **Тестов** | 36 |
-| **Test coverage** | ~80% |
-| **Зависимостей** | 43 пакетов |
-| **Версия** | 1.0.0 |
+Bcrypt hashing takes ~100-200ms (normal for security).
 
 ---
 
-## 🤝 Участие в разработке
+## 📊 Project Statistics
 
-Contributions приветствуются!
-
-1. Fork репозиторий
-2. Создайте feature branch: `git checkout -b feature/AmazingFeature`
-3. Commit изменения: `git commit -m 'Add AmazingFeature'`
-4. Push в branch: `git push origin feature/AmazingFeature`
-5. Откройте Pull Request
-
----
-
-## 📜 Лицензия
-
-MIT License - см. [LICENSE](LICENSE)
+| Metric | Value |
+|--------|-------|
+| **Lines of Code** | ~1,460 |
+| **Files** | 20 |
+| **Tests** | 36 |
+| **Test Coverage** | ~80% |
+| **Dependencies** | 43 packages |
+| **Version** | 1.0.0 |
 
 ---
 
-## 🙏 Благодарности
+## 🤝 Contributing
 
-- [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) - отличная библиотека
-- [gspread](https://github.com/burnash/gspread) - простая работа с Google Sheets
-- [bcrypt](https://github.com/pyca/bcrypt) - надёжное хэширование
+Contributions are welcome!
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/AmazingFeature`
+3. Commit changes: `git commit -m 'Add AmazingFeature'`
+4. Push to branch: `git push origin feature/AmazingFeature`
+5. Open Pull Request
 
 ---
 
-## 📞 Поддержка
+## 📜 License
+
+MIT License - see [LICENSE](LICENSE)
+
+---
+
+## 🙏 Acknowledgments
+
+- [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) - excellent library
+- [gspread](https://github.com/burnash/gspread) - simple Google Sheets integration
+- [bcrypt](https://github.com/pyca/bcrypt) - reliable hashing
+
+---
+
+## 📞 Support
 
 - 🐛 **Issues**: [GitHub Issues](https://github.com/your-repo/issues)
 - 💬 **Discussions**: [GitHub Discussions](https://github.com/your-repo/discussions)
@@ -576,6 +565,6 @@ MIT License - см. [LICENSE](LICENSE)
 
 ---
 
-**Сделано с ❤️ для сообщества Telegram**
+**Made with ❤️ for the Telegram community**
 
-*Production-ready система с security, scalability и maintainability в фокусе.*
+*Production-ready system with security, scalability, and maintainability in focus.*
