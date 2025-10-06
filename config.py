@@ -87,43 +87,43 @@ class Config:
     
     # Bot messages (can be customized)
     WELCOME_MESSAGE: str = """
-👋 Добро пожаловать!
+👋 Welcome!
 
-Этот бот позволяет подписаться на нашу email-рассылку.
+This bot allows you to subscribe to our email newsletter.
 
-Нажмите кнопку ниже, чтобы ввести ваш email-адрес.
+Click the button below to enter your email address.
 
-⚠️ Обратите внимание: вводя email, вы соглашаетесь с нашей политикой конфиденциальности.
-Ваш email будет использован только для отправки информационных материалов и не будет передан третьим лицам.
+⚠️ Please note: by providing your email, you agree to our privacy policy.
+Your email will only be used to send informational materials and will not be shared with third parties.
 """
     
     CONSENT_MESSAGE: str = """
-📧 Пожалуйста, отправьте ваш email-адрес.
+📧 Please send your email address.
 
-✅ Подтверждая, вы соглашаетесь с нашей [политикой конфиденциальности]({policy_url}).
+✅ By confirming, you agree to our [privacy policy]({policy_url}).
 
-Ваш email будет использован только для отправки обновлений и новостей.
+Your email will only be used to send updates and news.
 """
     
     SUCCESS_MESSAGE: str = """
-✅ Спасибо! Ваш email успешно сохранён.
+✅ Thank you! Your email has been successfully saved.
 
-Вы будете получать наши обновления на указанный адрес.
+You will receive our updates at the provided address.
 """
     
     INVALID_EMAIL_MESSAGE: str = """
-❌ Некорректный формат email-адреса.
+❌ Invalid email format.
 
-Пожалуйста, введите правильный email (например: example@domain.com)
+Please enter a valid email (e.g., example@domain.com)
 """
     
     RATE_LIMIT_MESSAGE: str = """
-⏰ Вы уже отправляли email недавно.
+⏰ You have already submitted an email recently.
 
-Попробуйте снова через {hours} часов.
+Please try again in {hours} hours.
 """
     
-    ADMIN_NOT_AUTHORIZED: str = "❌ У вас нет прав для выполнения этой команды."
+    ADMIN_NOT_AUTHORIZED: str = "❌ You don't have permission to execute this command."
 
 
 # Create config instance

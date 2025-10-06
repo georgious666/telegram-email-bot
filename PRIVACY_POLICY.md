@@ -1,107 +1,107 @@
-# Политика конфиденциальности
+# Privacy Policy
 
-Последнее обновление: Октябрь 2024
+Last Updated: October 2024
 
-## Введение
+## Introduction
 
-Настоящая Политика конфиденциальности описывает, как мы собираем, используем и защищаем вашу персональную информацию при использовании нашего Telegram-бота для сбора email-адресов.
+This Privacy Policy describes how we collect, use, and protect your personal information when using our Telegram bot for email collection.
 
-## Какие данные мы собираем
+## Data We Collect
 
-При использовании бота мы собираем следующую информацию:
+When using the bot, we collect the following information:
 
-- **Email-адрес**: Для отправки вам информационных материалов
-- **Telegram User ID**: Для предотвращения дублирования и спама
-- **Timestamp**: Дата и время предоставления email
+- **Email Address**: To send you informational materials
+- **Telegram User ID**: To prevent duplication and spam
+- **Timestamp**: Date and time when email was provided
 
-## Как мы используем ваши данные
+## How We Use Your Data
 
-Ваш email-адрес используется исключительно для:
+Your email address is used exclusively for:
 
-1. Отправки новостей и обновлений о наших продуктах/услугах
-2. Информирования о специальных предложениях
-3. Отправки запрошенной вами информации
+1. Sending news and updates about our products/services
+2. Informing you about special offers
+3. Sending information you requested
 
-**Мы НЕ**:
-- Не продаём ваши данные третьим лицам
-- Не используем для спама
-- Не передаём рекламным компаниям
+**We DO NOT**:
+- Sell your data to third parties
+- Use it for spam
+- Share it with advertising companies
 
-## Как мы защищаем ваши данные
+## How We Protect Your Data
 
-Мы применяем современные меры безопасности:
+We apply modern security measures:
 
-- **Хэширование**: Email-адреса хэшируются с использованием bcrypt
-- **Шифрование**: Передача данных защищена SSL/TLS
-- **Ограниченный доступ**: Только авторизованные администраторы имеют доступ к данным
-- **Резервное копирование**: Регулярные бэкапы с шифрованием
+- **Hashing**: Email addresses are hashed using bcrypt
+- **Encryption**: Data transmission is protected by SSL/TLS
+- **Limited Access**: Only authorized administrators have access to data
+- **Backup**: Regular encrypted backups
 
-## Хранение данных
+## Data Storage
 
-- Данные хранятся в защищённой базе данных (SQLite и/или Google Sheets)
-- Срок хранения: до момента вашего запроса на удаление
-- Локация: [Укажите страну/регион хостинга]
+- Data is stored in a protected database (SQLite and/or Google Sheets)
+- Retention period: Until you request deletion
+- Location: [Specify your country/region of hosting]
 
-## Ваши права
+## Your Rights
 
-Вы имеете право:
+You have the right to:
 
-1. **Доступ к данным**: Запросить копию ваших данных
-2. **Исправление**: Обновить некорректные данные
-3. **Удаление**: Запросить полное удаление ваших данных
-4. **Отписка**: Отписаться от рассылки в любой момент
+1. **Access Data**: Request a copy of your data
+2. **Correction**: Update incorrect data
+3. **Deletion**: Request complete deletion of your data
+4. **Unsubscribe**: Unsubscribe from mailings at any time
 
-Для реализации этих прав свяжитесь с нами: [ваш email]
+To exercise these rights, contact us: [your email]
 
-## Согласие
+## Consent
 
-Используя бота и предоставляя ваш email, вы:
+By using the bot and providing your email, you:
 
-- Подтверждаете, что прочитали эту Политику
-- Соглашаетесь на обработку ваших данных
-- Подтверждаете, что вам исполнилось 16 лет
+- Confirm that you have read this Policy
+- Agree to the processing of your data
+- Confirm that you are at least 16 years old
 
-## Изменения в Политике
+## Policy Changes
 
-Мы можем обновлять эту Политику. О существенных изменениях мы уведомим вас через:
+We may update this Policy. We will notify you of significant changes through:
 
-- Email-рассылку
-- Сообщение в боте
-- Обновление даты в начале документа
+- Email newsletter
+- Bot message
+- Update date at the beginning of this document
 
-## Cookies и аналитика
+## Cookies and Analytics
 
-Telegram-бот не использует cookies. Мы собираем минимальную аналитическую информацию:
+The Telegram bot does not use cookies. We collect minimal analytical information:
 
-- Количество пользователей
-- Частота использования команд
-- Ошибки и сбои (без персональных данных)
+- Number of users
+- Command usage frequency
+- Errors and failures (without personal data)
 
-## Соответствие GDPR
+## GDPR Compliance
 
-Наш бот разработан с учётом требований GDPR:
+Our bot is designed with GDPR requirements in mind:
 
-- ✅ Минимизация данных
-- ✅ Получение явного согласия
-- ✅ Право на удаление
-- ✅ Защита данных by design
-- ✅ Уведомление о нарушениях (в течение 72 часов)
+- ✅ Data minimization
+- ✅ Obtaining explicit consent
+- ✅ Right to deletion
+- ✅ Data protection by design
+- ✅ Breach notification (within 72 hours)
 
-## Контактная информация
+## Contact Information
 
-По вопросам конфиденциальности:
+For privacy questions:
 
 - Email: privacy@example.com
 - Telegram: @your_support_bot
-- Адрес: [Ваш юридический адрес]
+- Address: [Your legal address]
 
-## Жалобы
+## Complaints
 
-Если вы считаете, что ваши права нарушены, вы можете подать жалобу в:
+If you believe your rights have been violated, you can file a complaint with:
 
-- Местный надзорный орган по защите данных
-- [Укажите конкретный орган для вашей юрисдикции]
+- Your local data protection authority
+- [Specify the specific authority for your jurisdiction]
 
 ---
 
-**Спасибо за доверие!** Мы серьёзно относимся к защите ваших данных.
+**Thank you for your trust!** We take the protection of your data seriously.

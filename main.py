@@ -47,7 +47,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         # Create inline keyboard with email button
         keyboard = [
-            [InlineKeyboardButton("📧 Ввести Email", callback_data='enter_email')]
+            [InlineKeyboardButton("📧 Enter Email", callback_data='enter_email')]
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
         
@@ -63,7 +63,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Error in start_command: {e}", exc_info=True)
         await update.message.reply_text(
-            "❌ Произошла ошибка. Пожалуйста, попробуйте снова."
+            "❌ An error occurred. Please try again."
         )
 
 
@@ -114,7 +114,7 @@ async def enter_email_callback(update: Update, context: ContextTypes.DEFAULT_TYP
     except Exception as e:
         logger.error(f"Error in enter_email_callback: {e}", exc_info=True)
         await query.message.reply_text(
-            "❌ Произошла ошибка. Пожалуйста, попробуйте /start снова."
+            "❌ An error occurred. Please try /start again."
         )
 
 
@@ -171,7 +171,7 @@ async def handle_email_input(update: Update, context: ContextTypes.DEFAULT_TYPE)
         if not success:
             logger.error(f"Failed to save email for user {user_id}")
             await update.message.reply_text(
-                "❌ Не удалось сохранить email. Возможно, он уже зарегистрирован."
+                "❌ Failed to save email. It may already be registered."
             )
             # Clear state
             context.user_data['state'] = None
@@ -200,7 +200,7 @@ async def handle_email_input(update: Update, context: ContextTypes.DEFAULT_TYPE)
     except Exception as e:
         logger.error(f"Error in handle_email_input: {e}", exc_info=True)
         await update.message.reply_text(
-            "❌ Произошла ошибка при сохранении. Пожалуйста, попробуйте снова."
+            "❌ An error occurred while saving. Please try again."
         )
         # Clear state
         context.user_data['state'] = None
@@ -224,11 +224,11 @@ async def notify_admin_new_email(context: ContextTypes.DEFAULT_TYPE, user_id: in
         
         # Create notification message (no email details for privacy)
         notification = f"""
-📧 Новый email добавлен!
+📧 New email added!
 
 👤 User ID: {user_id}
-📊 Всего emails: {total_count}
-🕐 Время: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+📊 Total emails: {total_count}
+🕐 Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 """
         
         # Send to admin
@@ -264,7 +264,7 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
         # Send "working" message
         working_msg = await update.message.reply_text(
-            "⏳ Генерирую CSV-файл..."
+            "⏳ Generating CSV file..."
         )
         
         logger.debug("Fetching all emails from database")
@@ -276,7 +276,7 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
         if not emails:
             logger.warning("No emails found for export")
-            await working_msg.edit_text("❌ Нет emails для экспорта.")
+            await working_msg.edit_text("❌ No emails to export.")
             return
         
         logger.debug("Generating CSV file")
@@ -294,7 +294,7 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_document(
             document=csv_bytes,
             filename=csv_bytes.name,
-            caption=f"📊 Экспорт emails\n\n📧 Всего записей: {len(emails)}"
+            caption=f"📊 Email Export\n\n📧 Total records: {len(emails)}"
         )
         
         logger.info(f"CSV exported successfully to admin {user_id}")
@@ -305,7 +305,7 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Error in export_command: {e}", exc_info=True)
         await update.message.reply_text(
-            "❌ Ошибка при экспорте. Проверьте логи."
+            "❌ Export error. Check logs."
         )
 
 
@@ -332,12 +332,12 @@ async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
         # Create stats message
         stats_msg = f"""
-📊 Статистика бота
+📊 Bot Statistics
 
-📧 Всего emails: {total_count}
-🗄️ База данных: {'Google Sheets + SQLite' if db.sheets_available else 'SQLite'}
+📧 Total emails: {total_count}
+🗄️ Database: {'Google Sheets + SQLite' if db.sheets_available else 'SQLite'}
 ⏱️ Rate limit: 1 email / {config.RATE_LIMIT_HOURS}h
-🕐 Время: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+🕐 Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 """
         
         await update.message.reply_text(stats_msg)
@@ -347,7 +347,7 @@ async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Error in stats_command: {e}", exc_info=True)
         await update.message.reply_text(
-            "❌ Ошибка при получении статистики."
+            "❌ Error getting statistics."
         )
 
 
@@ -359,19 +359,19 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     logger.info(f"Help command from user {update.effective_user.id}")
     
     help_text = """
-ℹ️ Помощь по боту
+ℹ️ Bot Help
 
-Этот бот собирает email-адреса для подписки на рассылку.
+This bot collects email addresses for newsletter subscription.
 
-📝 Доступные команды:
-/start - Начать работу с ботом
-/help - Показать эту справку
+📝 Available commands:
+/start - Start the bot
+/help - Show this help message
 
-🔐 Конфиденциальность:
-Ваш email будет использован только для отправки информационных материалов.
-Мы не передаём данные третьим лицам.
+🔐 Privacy:
+Your email will only be used to send informational materials.
+We don't share data with third parties.
 
-Политика конфиденциальности: {policy_url}
+Privacy Policy: {policy_url}
 """
     
     try:
@@ -394,7 +394,7 @@ async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):
     try:
         if config.ADMIN_ID and isinstance(update, Update):
             error_msg = f"""
-⚠️ Ошибка в боте!
+⚠️ Bot Error!
 
 Error: {str(context.error)[:200]}
 Update: {str(update)[:200]}
